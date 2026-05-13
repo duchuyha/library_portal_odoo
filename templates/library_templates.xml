@@ -1,0 +1,170 @@
+<odoo>
+
+    <!-- BOOK LIST -->
+
+    <template id="book_list_template" name="Book List">
+        <t t-call="website.layout">
+
+            <div class="container mt-4">
+                <h1>Books</h1>
+
+                <div class="row">
+
+                    <t t-foreach="books" t-as="book">
+
+                        <div class="col-4 mb-3">
+
+                            <div class="card p-3">
+
+                                <h3>
+                                    <t t-esc="book.name"/>
+                                </h3>
+
+                                <p>
+                                    <strong>Author:</strong>
+                                    <t t-esc="book.author"/>
+                                </p>
+
+                                <a t-att-href="'/library/book/%s' % book.id"
+                                   class="btn btn-primary">
+                                    View Detail
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </t>
+
+                </div>
+            </div>
+
+        </t>
+    </template>
+
+    <!-- BOOK DETAIL -->
+
+    <template id="book_detail_template" name="Book Detail">
+        <t t-call="website.layout">
+
+            <div class="container mt-4">
+
+                <h1>
+                    <t t-esc="book.name"/>
+                </h1>
+
+                <p>
+                    <strong>Author:</strong>
+                    <t t-esc="book.author"/>
+                </p>
+
+                <p>
+                    <strong>ISBN:</strong>
+                    <t t-esc="book.isbn"/>
+                </p>
+
+                <p>
+                    <strong>Description:</strong>
+                    <t t-esc="book.description"/>
+                </p>
+
+                <a t-att-href="'/library/borrow/%s' % book.id"
+                   class="btn btn-success">
+                    Register Borrow
+                </a>
+
+            </div>
+
+        </t>
+    </template>
+
+    <!-- BORROW FORM -->
+
+    <template id="borrow_form_template" name="Borrow Form">
+        <t t-call="website.layout">
+
+            <div class="container mt-4">
+
+                <h1>Borrow Book</h1>
+
+                <h3>
+                    <t t-esc="book.name"/>
+                </h3>
+
+                <t t-if="error">
+
+                    <div class="alert alert-danger">
+                        <t t-esc="error"/>
+                    </div>
+
+                </t>
+
+                <form action="/library/borrow/submit"
+                      method="post">
+
+                    <input type="hidden"
+                           name="csrf_token"
+                           t-att-value="request.csrf_token()"/>
+
+                    <input type="hidden"
+                           name="book_id"
+                           t-att-value="book.id"/>
+
+                    <div class="mb-3">
+                        <label>Name</label>
+
+                        <input type="text"
+                               name="name"
+                               class="form-control"
+                               t-att-value="values.get('name', '')"/>
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Email</label>
+
+                        <input type="email"
+                               name="email"
+                               class="form-control"
+                               t-att-value="values.get('email', '')"/>
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Phone</label>
+
+                        <input type="text"
+                               name="phone"
+                               class="form-control"
+                               t-att-value="values.get('phone', '')"/>
+                    </div>
+
+                    <button type="submit"
+                            class="btn btn-primary">
+                        Submit
+                    </button>
+
+                </form>
+
+            </div>
+
+        </t>
+    </template>
+
+    <!-- THANK YOU -->
+
+    <template id="thank_you_template" name="Thank You">
+        <t t-call="website.layout">
+
+            <div class="container mt-5">
+
+                <h1>Thank You</h1>
+
+                <p>
+                    Borrow request submitted successfully.
+                </p>
+
+            </div>
+
+        </t>
+    </template>
+
+</odoo>
